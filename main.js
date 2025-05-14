@@ -1,0 +1,62 @@
+
+let shuffleRes;
+let shuffleData;
+let deckId;
+let fyra;
+let fyraData;
+async function kort(){
+    //Hämta en kortlek
+    shuffleRes = await fetch ("https://deckofcardsapi.com/api/deck/new/shuffle/?deck_count=6");
+    shuffleData = await shuffleRes.json();
+    deckId = shuffleData.deck_id;
+    console.log(deckId)
+    
+    //Drar 4 start kort
+    fyra = await fetch(`https://deckofcardsapi.com/api/deck/${deckId}/draw/?count=4`)
+    fyraData = await fyra.json();
+    for(let i = 0; i < 4; i++){
+        console.log(fyraData.cards[i].code + " kort: " + (i+1))
+    }
+    console.log(fyraData.remaining + " kort kvar")
+    //Kort nummer
+    for(let i = 0; i < 4; i++){
+        console.log(fyraData.cards[i].value)
+    }
+    points()
+    //Visar korten
+    document.getElementById("dealer1").src = fyraData.cards[0].image;
+    document.getElementById("dealer2").src = fyraData.cards[1].image;
+    document.getElementById("spelare1").src = fyraData.cards[2].image;
+    document.getElementById("spelare2").src = fyraData.cards[3].image;
+}
+
+function points(){
+    //Visar poäng
+    let dealerP = 0;
+    let spelareP = 0;
+    for(let i = 0; i < 2; i++){
+        let value = fyraData.cards[i].value;
+        // Omvandla kortets värde till ett numeriskt värde
+        if (value === "ACE") {
+            dealerP += 11;
+        } else if (["KING", "QUEEN", "JACK"].includes(value)) {
+            dealerP += 10;
+        } else {
+            dealerP += Number(value);
+        }
+    }
+    for(let i = 2; i < 4; i++){
+        let value = fyraData.cards[i].value;
+        // Omvandla kortets värde till ett numeriskt värde
+        if (value === "ACE") {
+            spelareP += 11;
+        } else if (["KING", "QUEEN", "JACK"].includes(value)) {
+            spelareP += 10;
+        } else {
+            spelareP += Number(value);
+        }
+    }
+    document.getElementById("dealerPoints").innerHTML = dealerP;
+    document.getElementById("spelarePoints").innerHTML = spelareP
+}
+kort()

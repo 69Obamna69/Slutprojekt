@@ -1,0 +1,52 @@
+*{
+    box-sizing: border-box;
+    margin:0;
+    padding:0;
+}
+header{
+    height: 10vh;
+    width: 100%;
+    background-color: grey;
+}
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 80vh;
+}
+section{
+    display: flex;
+    justify-content: center;
+    height: 60vh;
+    width: 100vw;
+    background-color: antiquewhite;
+}
+article{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3%;
+    background-color: lightpink;
+}
+aside{
+    height: 40vh;
+    width: 100vw;
+    background-color: lightgreen;
+}
+#points{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.kort{
+    padding: 2.5%;
+}
+img{
+    width: 150px;
+    height: 210px;
+}
+footer{
+    height: 10vh;
+    width: 100%;
+    background-color: lightcoral;
+}
