@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blackjack</title>
     <link rel="stylesheet" href="main.css">
-    <script src="main.js"></script>
+    <script src="main.js" defer></script>
 </head>
 <body>
     <header></header>
@@ -32,14 +32,18 @@
                     <img id="spelare2" src="https://placehold.co/150x210/orange/black?text=Spelare+2.png">
                 </div>
             </article>
-            <aside clas="points">
+            <aside class="points">
                 <h1>Spelare</h1>
                 <p>Poäng:</p>
                 <p id="spelarePoints">0</p>
+                <p id="permaP">Pengar: 0</p>
             </aside>
         </section>
         <aside>
-            
+            <button type="button" onclick="draw()">Dra ett kort</button>
+            <button type="button" onclick="dealerDraw()">Stå</button>
+            <label>Bett</label>
+            <input type="number" id="bett">
         </aside>
     </main>
     <footer></footer>
