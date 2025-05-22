@@ -151,3 +151,4 @@ function slut(){
     }
 }
 kort()
+//slut
