@@ -26,6 +26,7 @@ article{
     justify-content: center;
     align-items: center;
     padding: 3%;
+    width: 30vw;
     background-color: lightpink;
 }
 aside{
@@ -40,6 +41,33 @@ aside{
 }
 .kort{
     padding: 2.5%;
+}
+.kortd{
+    padding: 2.5%;
+}
+/*Dealer hemliga kort*/
+#kortd2{
+    margin-left: -130px;
+}
+#kortd3{
+    margin-left: -130px;
+    display: none;
+}
+#kortd4{
+    margin-left: -130px;
+    display: none;
+}
+/*Spelare hemliga kort*/
+#kort2{
+    margin-left: -130px;
+}
+#kort3{
+    margin-left: -130px;
+    display: none;
+}
+#kort4{
+    margin-left: -130px;
+    display: none;
 }
 img{
     width: 150px;
