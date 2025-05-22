@@ -9,7 +9,7 @@ let bett;
 if (!localStorage.number) {
     localStorage.number = 50;
 }
-document.getElementById("permaP").innerHTML = ("Permanenta vinster: ") + localStorage.number
+document.getElementById("permaP").innerHTML = ("Pengar: ") + localStorage.number
 async function kort(){
     //Hämta en kortlek
     shuffleRes = await fetch ("https://deckofcardsapi.com/api/deck/new/shuffle/?deck_count=6");
@@ -38,6 +38,7 @@ async function kort(){
     document.getElementById("spelare1").src = fyraData.cards[2].image;
     document.getElementById("spelare2").src = fyraData.cards[3].image;
 }
+//Räknar poängen
 function points(){
     //Visar poäng
     dealerP = 0;
@@ -67,6 +68,7 @@ function points(){
     document.getElementById("dealerPoints").innerHTML = dealerP;
     document.getElementById("spelarePoints").innerHTML = spelareP;
 }
+//Spelaren drar sina kort
 async function draw(){;
     bett = Number(document.getElementById("bett").value)
     if (bett > Number(localStorage.number) || bett < 1) {
@@ -89,11 +91,19 @@ async function draw(){;
     }
     document.getElementById("spelarePoints").innerHTML = spelareP;
     if(spelareP > 21){
+        bett = Number(document.getElementById("bett").value)
         alert("Du gick över 21!!");
+        localStorage.number = Number(localStorage.number) - bett;
+        document.getElementById("permaP").innerHTML = ("Pengar: ") + localStorage.number
         kort()
     }
 }
+//Dealern drar sina kort
 async function dealerDraw(){
+    if(dealerP > 16){
+        slut()
+        return;
+    }
     while (dealerP < 17 || dealerP < spelareP){
         let ddraNy = await fetch(`https://deckofcardsapi.com/api/deck/${deckId}/draw/?count=1`)
         let ddraNyNummer = await ddraNy.json();
@@ -115,16 +125,20 @@ async function dealerDraw(){
     }
     slut()
 }
+//Bestämmer vem som vinner
 function slut(){
+    bett = Number(document.getElementById("bett").value)
     if(dealerP > spelareP && dealerP <= 21){
-        alert("Dealer Vann")
+        alert("Dealern vann")
         localStorage.number = Number(localStorage.number) - bett;
-        document.getElementById("permaP").innerHTML = ("Permanenta vinster: ") + localStorage.number
+        console.log("Dealern vann. Förlorade: " + bett);
+        console.log("Du har: " + localStorage.number)
+        document.getElementById("permaP").innerHTML = ("Pengar: ") + localStorage.number
         kort()
     }else if(spelareP > dealerP){
         alert("Spelaren (Du) vann!!")
         localStorage.number = Number(localStorage.number) + bett;
-        document.getElementById("permaP").innerHTML = ("Permanenta vinster: ") + localStorage.number
+        document.getElementById("permaP").innerHTML = ("Pengar: ") + localStorage.number
         kort()
     }else if(spelareP === dealerP){
         alert("Det blev lika")
