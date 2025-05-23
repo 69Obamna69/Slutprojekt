@@ -18,6 +18,12 @@ function wait(ms) {
 //sluta vänta
 document.getElementById("permaP").innerHTML = ("Pengar: ") + localStorage.number
 async function kort(){
+    // Göm extra dealer-kort
+    document.getElementById("kortd3").style.display = "none";
+    document.getElementById("kortd4").style.display = "none";
+    // Göm extra spelare-kort om du vill
+    document.getElementById("kort3").style.display = "none";
+    document.getElementById("kort4").style.display = "none";
     //Hämta en kortlek
     shuffleRes = await fetch ("https://deckofcardsapi.com/api/deck/new/shuffle/?deck_count=6");
     shuffleData = await shuffleRes.json();
@@ -25,19 +31,9 @@ async function kort(){
     if (!localStorage.Id){
         localStorage.Id = deckId;
     }
-    console.log(deckId)
-    
     //Drar 4 start kort
     fyra = await fetch(`https://deckofcardsapi.com/api/deck/${deckId}/draw/?count=6`)
     fyraData = await fyra.json();
-    for(let i = 0; i < 4; i++){
-        console.log(fyraData.cards[i].code + " kort: " + (i+1))
-    }
-    console.log(fyraData.remaining + " kort kvar")
-    //Kort nummer
-    for(let i = 0; i < 4; i++){
-        console.log(fyraData.cards[i].value)
-    }
     points()
     //Visar korten
     document.getElementById("dealer1").src = fyraData.cards[0].image;
@@ -79,6 +75,7 @@ function points(){
 }
 //Spelaren drar sina kort
 async function draw(){;
+    j = 1;
     j += 1;
     bett = Number(document.getElementById("bett").value)
     if (bett > Number(localStorage.number) || bett < 1) {
@@ -88,9 +85,6 @@ async function draw(){;
     //Drar ett nytt kort när man klickar på en knapp
     let draNy = await fetch(`https://deckofcardsapi.com/api/deck/${deckId}/draw/?count=1`)
     let draNyNummer = await draNy.json();
-    //Random ass shit
-    console.log(draNyNummer.cards[0].code)
-    //Slut på random ass shit
     let value = draNyNummer.cards[0].value;
     if (value === "ACE") {
         spelareP += 11;
@@ -110,7 +104,7 @@ async function draw(){;
 }
 //Dealern drar sina kort
 async function dealerDraw(){
-    j = -1;
+    j = 0;
     document.getElementById("dealer2").src = fyraData.cards[1].image;
     value = fyraData.cards[1].value;
     // Omvandla kortets värde till ett numeriskt värde
@@ -127,17 +121,18 @@ async function dealerDraw(){
         slut()
         return;
     }
+    await wait(1000)
     while (dealerP < 17 || dealerP < spelareP) {
         let ddraNy = await fetch(`https://deckofcardsapi.com/api/deck/${deckId}/draw/?count=1`);
         let ddraNyNummer = await ddraNy.json();
         let nyttKort = ddraNyNummer.cards[0];
         j += 1;
-        let dealerKortElement = document.getElementById("dealer" + (j + 2)); // eftersom dealer1 och dealer2 används
-        if (dealerKortElement) {
-            dealerKortElement.src = nyttKort.image;
-            dealerKortElement.parentElement.style.display = 'inherit';
+        let dealerKortDiv = document.getElementById("kortd" + (j + 2)); // t.ex. kortd3, kortd4
+        let dealerKortImg = document.getElementById("dealer" + (j + 2)); // t.ex. dealer3, dealer4
+        if (dealerKortDiv && dealerKortImg) {
+            dealerKortDiv.style.display = 'inherit'; // Visa kort-diven
+            dealerKortImg.src = nyttKort.image;      // Sätt bild på kortet
         }
-        console.log(nyttKort.code);
         let value = nyttKort.value;
         if (value === "ACE") {
             dealerP += 11;
