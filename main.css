@@ -73,6 +73,11 @@ img{
     width: 150px;
     height: 210px;
 }
+#nedreaside{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 footer{
     height: 10vh;
     width: 100%;

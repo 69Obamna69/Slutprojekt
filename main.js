@@ -7,6 +7,7 @@ let value;
 let dealerP;
 let spelareP;
 let bett;
+let j = -1;
 if (!localStorage.number) {
     localStorage.number = 50;
 }
@@ -27,7 +28,7 @@ async function kort(){
     console.log(deckId)
     
     //Drar 4 start kort
-    fyra = await fetch(`https://deckofcardsapi.com/api/deck/${deckId}/draw/?count=4`)
+    fyra = await fetch(`https://deckofcardsapi.com/api/deck/${deckId}/draw/?count=6`)
     fyraData = await fyra.json();
     for(let i = 0; i < 4; i++){
         console.log(fyraData.cards[i].code + " kort: " + (i+1))
@@ -43,6 +44,8 @@ async function kort(){
     document.getElementById("dealer2").src = "https://deckofcardsapi.com/static/img/back.png";
     document.getElementById("spelare1").src = fyraData.cards[2].image;
     document.getElementById("spelare2").src = fyraData.cards[3].image;
+    document.getElementById("spelare3").src = fyraData.cards[4].image;
+    document.getElementById("spelare4").src = fyraData.cards[5].image;
 }
 //Räknar poängen
 function points(){
@@ -76,6 +79,7 @@ function points(){
 }
 //Spelaren drar sina kort
 async function draw(){;
+    j += 1;
     bett = Number(document.getElementById("bett").value)
     if (bett > Number(localStorage.number) || bett < 1) {
         alert("Du har inte så mycket pengar");
@@ -106,6 +110,7 @@ async function draw(){;
 }
 //Dealern drar sina kort
 async function dealerDraw(){
+    j = -1;
     document.getElementById("dealer2").src = fyraData.cards[1].image;
     value = fyraData.cards[1].value;
     // Omvandla kortets värde till ett numeriskt värde
@@ -122,12 +127,18 @@ async function dealerDraw(){
         slut()
         return;
     }
-    while (dealerP < 17 || dealerP < spelareP){
-        let ddraNy = await fetch(`https://deckofcardsapi.com/api/deck/${deckId}/draw/?count=1`)
+    while (dealerP < 17 || dealerP < spelareP) {
+        let ddraNy = await fetch(`https://deckofcardsapi.com/api/deck/${deckId}/draw/?count=1`);
         let ddraNyNummer = await ddraNy.json();
-        await wait(1000);
-        let value = ddraNyNummer.cards[0].value;
-        console.log(ddraNyNummer.cards[0].code)
+        let nyttKort = ddraNyNummer.cards[0];
+        j += 1;
+        let dealerKortElement = document.getElementById("dealer" + (j + 2)); // eftersom dealer1 och dealer2 används
+        if (dealerKortElement) {
+            dealerKortElement.src = nyttKort.image;
+            dealerKortElement.parentElement.style.display = 'inherit';
+        }
+        console.log(nyttKort.code);
+        let value = nyttKort.value;
         if (value === "ACE") {
             dealerP += 11;
         } else if (["KING", "QUEEN", "JACK"].includes(value)) {
@@ -136,10 +147,9 @@ async function dealerDraw(){
             dealerP += Number(value);
         }
         document.getElementById("dealerPoints").innerHTML = dealerP;
-        if(dealerP > spelareP){
-            if(dealerP > 17){
-                break;
-            }
+        await wait(1000);
+        if (dealerP > spelareP && dealerP > 16) {
+            break;
         }
     }
     slut()
