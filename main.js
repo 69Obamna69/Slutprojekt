@@ -18,6 +18,7 @@ function wait(ms) {
 //sluta vänta
 document.getElementById("permaP").innerHTML = ("Pengar: ") + localStorage.number
 async function kort(){
+    j = 2;
     // Göm extra dealer-kort
     document.getElementById("kortd3").style.display = "none";
     document.getElementById("kortd4").style.display = "none";
@@ -75,8 +76,8 @@ function points(){
 }
 //Spelaren drar sina kort
 async function draw(){;
-    j = 1;
     j += 1;
+    console.log(j);
     bett = Number(document.getElementById("bett").value)
     if (bett > Number(localStorage.number) || bett < 1) {
         alert("Du har inte så mycket pengar");
@@ -93,6 +94,8 @@ async function draw(){;
     } else {
         spelareP += Number(value);
     }
+    document.getElementById("kort" + j).style.display = "inherit";
+    document.getElementById("spelare" + j).src = draNyNummer.cards[0].image;
     document.getElementById("spelarePoints").innerHTML = spelareP;
     if(spelareP > 21){
         bett = Number(document.getElementById("bett").value)
@@ -102,7 +105,7 @@ async function draw(){;
         kort()
     }
 }
-//Dealern drar sina kort
+//Dealern drar sina kort (dealerDraw)
 async function dealerDraw(){
     j = 0;
     document.getElementById("dealer2").src = fyraData.cards[1].image;
@@ -149,7 +152,7 @@ async function dealerDraw(){
     }
     slut()
 }
-//Bestämmer vem som vinner
+//Bestämmer vem som vinner (Slut)
 function slut(){
     bett = Number(document.getElementById("bett").value)
     if(dealerP > spelareP && dealerP <= 21){

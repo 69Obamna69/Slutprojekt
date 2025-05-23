@@ -8,13 +8,15 @@
     <script src="main.js" defer></script>
 </head>
 <body>
-    <header></header>
+    <header><h1>Blackjack</h1></header>
     <main>
         <section>
             <aside class="points">
-                <h1>Dealer</h1>
-                <p>Poäng:</p>
-                <p id="dealerPoints">0</p>
+                <div class="point">
+                    <h1>Dealer</h1>
+                    <p>Poäng:</p>
+                    <p id="dealerPoints">0</p>
+                </div>
             </aside>
             <article id="dealer">
                 <div class="kortd" id="kortd1">
@@ -43,21 +45,31 @@
                 <div class="kort" id="kort4">
                     <img id="spelare4" src="https://placehold.co/150x210/orange/black?text=Spelare+4.png">
                 </div>
+                <div class="kort" id="kort5">
+                    <img id="spelare5" src="https://placehold.co/150x210/orange/black?text=Spelare+5.png">
+                </div>
+                <div class="kort" id="kort6">
+                    <img id="spelare6" src="https://placehold.co/150x210/orange/black?text=Spelare+6.png">
+                </div>
             </article>
             <aside class="points">
-                <h1>Spelare</h1>
-                <p>Poäng:</p>
-                <p id="spelarePoints">0</p>
-                <p id="permaP">Pengar: 0</p>
+                <div class="point">
+                    <h1>Spelare</h1>
+                    <p>Poäng:</p>
+                    <p id="spelarePoints">0</p>
+                    <p id="permaP">Pengar: 0</p>
+                </div>
             </aside>
         </section>
         <aside id="nedreaside">
             <button type="button" onclick="draw()">Dra ett kort</button>
             <button type="button" onclick="dealerDraw()">Stå</button>
-            <label>Bett</label>
-            <input type="number" id="bett">
+            <div class="bett-row">
+                <label for="bett">Bett:</label>
+                <input type="number" id="bett">
+            </div>
         </aside>
     </main>
-    <footer></footer>
+    <footer><p>Skapare: Hugo Rahm</p></footer>
 </body>
 </html>

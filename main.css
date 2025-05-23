@@ -2,24 +2,30 @@
     box-sizing: border-box;
     margin:0;
     padding:0;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 header{
     height: 10vh;
     width: 100%;
-    background-color: grey;
+    background-color: #222831; /* dark casino header */
+    color: #FFD700; /* gold text */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 main{
     display: flex;
     flex-direction: column;
     align-items: center;
     height: 80vh;
+    background: #184d27; /* deep casino green */
 }
 section{
     display: flex;
     justify-content: center;
     height: 60vh;
     width: 100vw;
-    background-color: antiquewhite;
+    background: #23613a; /* slightly lighter casino green */
 }
 article{
     display: flex;
@@ -27,17 +33,38 @@ article{
     align-items: center;
     padding: 3%;
     width: 30vw;
-    background-color: lightpink;
+    background-color: #B22222; /* rich red */
+    border-top: solid #FFD700 4px;
+    border-bottom: solid #FFD700 4px;
+}
+#dealer{
+    border-left: solid #FFD700 4px;
+}
+#spelare{
+    border-right: solid #FFD700 4px;
 }
 aside{
     height: 40vh;
     width: 100vw;
-    background-color: lightgreen;
+    background: #23613a;
 }
 #points{
     display: flex;
     align-items: center;
     justify-content: center;
+    background: none;
+}
+.point{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background: rgba(34,40,49,0.7);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
 }
 .kort{
     padding: 2.5%;
@@ -69,6 +96,14 @@ aside{
     margin-left: -130px;
     display: none;
 }
+#kort5{
+    margin-left: -130px;
+    display: none;
+}
+#kort6{
+    margin-left: -130px;
+    display: none;
+}
 img{
     width: 150px;
     height: 210px;
@@ -77,9 +112,45 @@ img{
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 2%;
+    background: #184d27; /* match table green */
+}
+button{
+    padding: 2%;
+    border-radius: 10%;
+    background-color: #FFD700;
+    color: #222831;
+    border: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: background 0.2s, color 0.2s;
+}
+button:hover {
+    background-color: #B22222;
+    color: #FFD700;
 }
 footer{
     height: 10vh;
     width: 100%;
-    background-color: lightcoral;
+    background-color: #222831;
+    color: #FFD700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.bett-row label {
+    font-size: 1.5rem;
+    color: #FFD700;
+}
+
+.bett-row input[type="number"] {
+    font-size: 1.5rem;
+    height: 2.5rem;
+    width: 14rem;
+    padding: 0.3rem 0.6rem;
+    border: 2px solid #FFD700;
+    border-radius: 8px;
+    background: #222831;
+    color: #FFD700;
 }
