@@ -1,0 +1,10 @@
+Loggbok Webb2 
+30 april
+Jag gjorde layouten på hemsidan med html och css
+7 maj
+Jag gjorde så man kunde dra kort med hjälp av en API. Korten visas och poängen räkans ihop.
+14 maj
+Jag gjorde så att antalet vinster registreras i localStorage och om man vinner så läggs det till ett poäng och om man förlorar så tas det bort ett
+23 maj
+JÄVLAR VAD SOM HAR HÄNT
+Korten läggs snett på varandra. Och korten visas en efter en när man ”lägger ett kort”. Det har äntligen kommit lite css på hemsidan. Poäng texterna är centrerade. Titeln är centrerad. Det finns något i footern. Den är också centrerad. Det finns färg som passar hemsidan.
